@@ -246,3 +246,10 @@ body.high-contrast summary:focus-visible { outline: 3px solid #004b8d; outline-o
   .display-settings-controls { display: grid; grid-template-columns: 1fr; }
   body.large-text { font-size: 19px; }
 }
+
+
+/* Mind & Movement dashboard promotion */
+.app-promo{display:flex;width:min(1160px,calc(100% - 32px));align-items:center;justify-content:space-between;gap:16px;margin:18px auto 0;padding:14px 17px;border:1px solid #b8d9d1;border-radius:10px;background:#f6fbf9}
+.app-promo strong{display:block;color:var(--brand-dark);font-size:16px}
+.app-promo p{margin:2px 0 0;color:var(--muted);font-size:14px}.app-promo .button{flex:0 0 auto}
+@media(max-width:650px){.app-promo{align-items:flex-start;flex-direction:column;width:calc(100% - 20px);margin-top:12px}}

@@ -1,73 +1,71 @@
 # Head Exercise Application
 
-A focused, browser-based movement counter with two ways to count completed head-movement cycles:
+**Head Exercise — Mind & Movement** is a privacy-first Progressive Web App with four short mental games, general comfort breaks, an optional head-movement counter, and local activity history. No account is required for individual use.
 
-- **Camera mode:** estimates movement direction in the browser after camera permission and neutral calibration.
-- **Manual mode:** counts user-confirmed movements without camera access.
+## Product experiences
 
-No account or login is required.
+- **Today dashboard:** optional daily suggestions and a small local activity summary.
+- **Mind:** sequence recall, number recall, number-pattern reasoning, and visual focus finder. These are casual games; scores are not cognitive, medical, or diagnostic measurements.
+- **Movement:** general screen/comfort breaks, a timer for movement guidance the user has already received from a qualified professional, and the existing optional camera/manual head-movement counter.
+- **Progress:** limited activity summaries stored in the browser on the current device, with CSV export and clear-history controls.
 
-## System design and architecture
+The general movement breaks are not treatment plans. This repository does not include a clinically validated neck-exercise prescription library. Any future guided head/neck routine content must receive qualified professional review before it is promoted as an exercise recommendation.
 
-Head Exercise Application is a static, client-side web application deployed as a GitHub Pages site. It has no application server, user database, login system, build pipeline or required runtime dependencies. The browser loads the HTML, CSS and JavaScript from the same origin and performs the interactive work locally.
+## Privacy model
 
-### Runtime components
+Individual use is local-first and account-free. The dashboard saves only a small allow-listed activity summary in browser local storage: activity type, activity ID/title, completion timestamp, duration and (for mental games) a simple game score. It does not save typed answers, camera frames, facial landmarks, health details or account identifiers. The history is not sent to an application server or synchronized between devices. Users can export or clear it in the Progress view, and browser site-data clearing removes it.
 
-- `index.html` is the primary application shell. It contains the tracker interface, navigation, accessibility settings, privacy/safety disclosures and semantic metadata for search engines and social previews.
-- `script.js` orchestrates browser concerns: camera permission, MediaPipe loading, calibration, camera lifecycle, manual mode, timers, voice prompts, progress updates and user-triggered CSV export.
-- `tracker-core.js` is the framework-free domain layer. It classifies directions and records completed movement/return-to-centre cycles without DOM, camera, network or persistence dependencies, which keeps the counting logic independently testable.
-- `style.css` provides the responsive layout, focus states, reduced-motion behavior, high-contrast mode, larger-text mode and the system-font fallback for the optional web font.
-- `sw.js` caches the same-origin application shell for repeat visits and offline manual mode. It never stores camera frames, counts or exported data.
-- `guide.html`, `privacy.html` and `safety.html` are the supporting public pages. They are intentionally limited to the information needed to use the application safely and understand its data handling.
+The existing movement counter continues to process optional camera tracking in the browser after a user explicitly starts camera mode. Manual mode does not request camera access. Counts in that legacy tracker remain page-session data; the new dashboard's local history is separate.
 
-### Runtime flow
+Read the Privacy and Safety pages for full details.
 
-1. The user chooses camera mode or manual mode. Camera permission is requested only after the user starts camera mode.
-2. In camera mode, the browser stream is displayed locally and facial landmarks from the external MediaPipe library are used for relative direction estimates.
-3. A neutral position is calibrated before estimates are counted. A completed repetition requires movement followed by a return to centre.
-4. The UI updates the pure tracker state, timer and progress indicators. The user can pause, stop, reset or export a CSV summary.
-5. If the page is hidden or the camera track ends, the application pauses and releases camera resources. Manual mode remains available without camera access.
+## Architecture
 
-### Data and trust boundaries
+The app remains a static, dependency-free HTML/CSS/JavaScript PWA. No server, account database, framework runtime, package install, or third-party analytics is required for the Windows individual experience.
 
-Session counts and elapsed time exist only in page memory. They are not sent to an application backend, stored in cookies or local storage, or associated with an account. Camera frames are processed in the browser; there is no intentional camera-frame upload path. CSV export is created only after an explicit user action and is downloaded by the browser.
+- dashboard.html, app.css, app.js: installed-app dashboard and UI.
+- app-core.js: pure, independently testable game definitions and safe generic break content.
+- app-storage.js: allow-listed local activity-history persistence.
+- index.html, script.js, tracker-core.js, style.css: original camera/manual movement counter.
+- manifest.webmanifest: PWA metadata; installed app starts at dashboard.html.
+- sw.js: same-origin app-shell caching for offline use.
+- guide.html, privacy.html, safety.html: essential support pages.
+- tests/: tracker regression, game logic, storage, PWA and site-quality checks.
 
-The application depends on two public external resources: MediaPipe tracking assets from jsDelivr and Source Sans 3 from NAV's public CDN. Those providers receive ordinary browser requests and may receive standard connection metadata. The privacy page documents these boundaries and the service worker is limited to same-origin resources.
-
-### Delivery and SEO architecture
-
-GitHub Pages serves the canonical HTTPS URLs. Each indexable page has a unique title and description, a self-referencing canonical URL, mobile viewport metadata, Open Graph/Twitter preview metadata and JSON-LD structured data. `robots.txt` allows crawling and points to `sitemap.xml`, which contains only the four canonical pages. The public navigation and sitemap are deliberately small so crawlers and users can reach the tracker and its essential supporting information directly.
-
-Performance is supported by a small static asset set, deferred JavaScript, responsive CSS, `font-display: swap`, preconnect/preload hints for the optional font, no auto-start camera request, and service-worker shell caching. Validate real-world Core Web Vitals with Lighthouse or PageSpeed Insights after deployment; field measurements depend on the visitor's device and network.
-
-### Change and release principles
-
-- Preserve camera mode, manual mode, counting, pause/resume/stop, voice prompts and CSV export.
-- Keep the tracking core independently testable and keep new data collection opt-in and local-first.
-- Update canonical metadata, sitemap dates, structured data and the service-worker cache version when public pages or cached assets change.
-- Run `npm run check` before publishing. Also perform a physical-device camera, responsive, accessibility and safety review because automated tests cannot verify those conditions.
-
-## Main pages
-
-- Home — the movement counter.
-- [Quick guide](https://myg-1107.github.io/Head-Exercise-Application/guide.html) — start, calibrate, count, pause and export.
-- [Privacy](https://myg-1107.github.io/Head-Exercise-Application/privacy.html) — camera processing and data handling.
-- [Safety](https://myg-1107.github.io/Head-Exercise-Application/safety.html) — intended use and limitations.
-
-The site intentionally avoids a separate article archive and animated walkthrough. The essential instructions are kept in the quick guide.
+The PWA cache stores application files only. It must never cache camera frames, game answers, local activity history or exported CSV files.
 
 ## Development checks
 
-This is a static HTML, CSS and JavaScript project with no build step or package dependencies. With Node.js installed, run:
+Node.js 22 or later is recommended.
 
-```bash
+\`\`\`bash
 npm run check
-```
+\`\`\`
 
-Automated checks do not replace physical-device camera, responsive, accessibility or safety review. See [docs/testing.md](docs/testing.md).
+This syntax-checks the browser scripts and runs the repository test suite:
 
-## Privacy and intended use
+\`\`\`bash
+npm test
+\`\`\`
 
-Camera access is optional and requested only when camera mode starts. Camera frames are processed in the browser; the app does not include an intentional camera-frame upload feature. Counts stay in page memory until reset, refresh or close. CSV files are downloaded locally on user action. Camera tracking assets and the public font CDN may receive standard connection metadata.
+For interactive browser testing, serve the repository over HTTPS or localhost and open dashboard.html. Test keyboard navigation, mobile widths, offline launch, local-history export/deletion, the legacy manual counter and camera permission behavior.
 
-The application is a movement-counting utility, not a medical device, diagnosis, clinical range-of-motion assessment, exercise prescription or physiotherapy plan. Camera direction is an estimate; manual entries are self-reported.
+## Windows Microsoft Store
+
+The recommended Windows distribution route is a PWA package generated by PWABuilder from the deployed HTTPS PWA URL.
+
+1. Merge and deploy the validated PWA changes to the production GitHub Pages URL.
+2. Open the production dashboard URL in PWABuilder and review its report card.
+3. Open Partner Center > Product management > Product Identity. Copy the account-issued Package ID, Publisher display name, and Publisher ID.
+4. In PWABuilder choose Package for stores > Windows, enter the exact Partner Center identity values, and download the generated package ZIP.
+5. Inspect the archive; it should contain the MSIX bundle and classic app package files supported by the current Partner Center form.
+6. Upload the package files to the reserved Head Exercise submission and complete the Store listing.
+7. Test the package and submit for certification only when the privacy, accessibility, physical-content review and all package checks are complete.
+
+Do not fabricate a package identity, upload a source-code ZIP, or submit a locally re-signed package. See docs/windows-store-release.md for the complete release guide.
+
+The Teams/Microsoft 365 edition is a separate future distribution track. It needs Teams-specific workflows, a Teams manifest, Entra integration and its own validation; it is not included in the Windows PWA package.
+
+## Safety boundary
+
+Head Exercise is a general wellness and activity utility, not a medical device, diagnosis, treatment plan, clinical range-of-motion assessment, or substitute for professional care. Stop an activity if it causes pain, dizziness, numbness, weakness or other concerning symptoms. Any future prescribed or guided head/neck routine library requires qualified professional review before release.
