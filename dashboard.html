@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Head Exercise Mind and Movement: short memory, number, pattern and focus games, comfortable movement breaks, and private on-device activity history.">
+<meta name="theme-color" content="#eef4f6">
+<meta name="application-name" content="Head Exercise">
+<title>Mind &amp; Movement | Head Exercise</title>
+<link rel="canonical" href="https://myg-1107.github.io/Head-Exercise-Application/dashboard.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+<script src="app-core.js" defer></script>
+<script src="app-storage.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#app-main">Skip to application</a>
+<header class="app-header">
+<a class="app-brand" href="dashboard.html"><span class="app-brand-mark" aria-hidden="true">✦</span><span>Head Exercise</span></a>
+<nav class="app-header-links" aria-label="Help and information"><a href="index.html#tracker">Movement counter</a><a href="guide.html">Quick guide</a><a href="privacy.html">Privacy</a><a href="safety.html">Safety</a></nav>
+</header>
+<main id="app-main" class="app-shell">
+<div id="app-root">
+<section class="hero" aria-labelledby="app-title">
+<div><p class="eyebrow">Mind &amp; Movement</p><h1 id="app-title">Make space for a daily reset.</h1><p>Short mental challenges and comfortable movement breaks, with progress stored privately in this browser.</p></div>
+<p class="hero-note">No account required. You choose what to try and when to stop.</p>
+</section>
+<section class="stats-grid" aria-label="Your local activity summary">
+<article class="stat-card"><span>Completed mental challenges</span><strong id="stat-mental">0</strong></article>
+<article class="stat-card"><span>Completed movement breaks</span><strong id="stat-movement">0</strong></article>
+<article class="stat-card"><span>Practice minutes (approx.)</span><strong id="stat-minutes">0</strong></article>
+</section>
+<p id="storage-notice" class="storage-notice" role="status">Activity history stays in this browser on this device.</p>
+<p id="connection-status" class="connection-status" role="status" aria-live="polite">Checking connection…</p>
+<nav class="app-tabs" role="tablist" aria-label="Application sections">
+<button type="button" role="tab" id="tab-home" data-view="home" aria-controls="panel-home" aria-selected="true">Today</button>
+<button type="button" role="tab" id="tab-mind" data-view="mind" aria-controls="panel-mind" aria-selected="false" tabindex="-1">Mind</button>
+<button type="button" role="tab" id="tab-movement" data-view="movement" aria-controls="panel-movement" aria-selected="false" tabindex="-1">Movement</button>
+<button type="button" role="tab" id="tab-progress" data-view="progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1">Progress</button>
+</nav>
+
+<section id="panel-home" class="view-panel" data-panel="home" role="tabpanel" aria-labelledby="tab-home">
+<div class="section-heading"><div><h2>Today's suggestions</h2><p>Pick one activity. These suggestions are optional, not a target you must meet.</p></div></div>
+<div class="content-grid">
+<article class="feature-card daily-card"><div><span class="card-icon" aria-hidden="true">◈</span><h3 id="daily-game-title">A mental challenge</h3><p id="daily-game-description">Try a short memory or logic activity.</p></div><button id="daily-game-start" type="button" class="button button-primary" data-start-game="sequence">Start challenge</button></article>
+<article class="feature-card daily-card"><div><span class="card-icon" aria-hidden="true">◌</span><h3 id="daily-activity-title">A comfortable break</h3><p id="daily-activity-description">Take a brief pause away from the screen.</p></div><button id="daily-activity-start" type="button" class="button button-secondary" data-routine="screen-rest">Start break</button></article>
+</div>
+<div class="section-heading"><div><h2>Explore</h2><p>Switch between mental challenges and movement tools whenever you like.</p></div></div>
+<div class="content-grid">
+<article class="feature-card"><span class="card-icon" aria-hidden="true">✧</span><h3>Mental exercises</h3><p>Sequence recall, number recall, pattern puzzles and focus finder.</p><button type="button" class="button button-secondary" data-open-view="mind">Explore mental exercises</button></article>
+<article class="feature-card"><span class="card-icon" aria-hidden="true">↔</span><h3>Movement breaks</h3><p>General comfort breaks, a personal-plan timer and your existing movement counter.</p><button type="button" class="button button-secondary" data-open-view="movement">Explore movement</button></article>
+</div>
+</section>
+
+<section id="panel-mind" class="view-panel" data-panel="mind" role="tabpanel" aria-labelledby="tab-mind" hidden>
+<div class="section-heading"><div><h2>Mental challenges</h2><p>Short games with simple rules. Results are game scores only, not cognitive or medical assessments.</p></div></div>
+<div class="game-picker">
+<article class="game-card"><span class="card-icon" aria-hidden="true">▦</span><h3>Sequence recall</h3><p>Remember symbols and repeat their order.</p><button type="button" class="button button-secondary" data-game="sequence">Play</button></article>
+<article class="game-card"><span class="card-icon" aria-hidden="true">123</span><h3>Number recall</h3><p>Remember a short series of digits.</p><button type="button" class="button button-secondary" data-game="number">Play</button></article>
+<article class="game-card"><span class="card-icon" aria-hidden="true">⌁</span><h3>Pattern challenge</h3><p>Find the next number in a pattern.</p><button type="button" class="button button-secondary" data-game="pattern">Play</button></article>
+<article class="game-card"><span class="card-icon" aria-hidden="true">◎</span><h3>Focus finder</h3><p>Find one symbol among the distractors.</p><button type="button" class="button button-secondary" data-game="focus">Play</button></article>
+</div>
+<section id="game-stage" class="game-stage" aria-label="Mental challenge area"><h3 class="game-title">Choose a mental challenge</h3><p class="game-description">Select a short activity above to begin.</p></section>
+</section>
+
+<section id="panel-movement" class="view-panel" data-panel="movement" role="tabpanel" aria-labelledby="tab-movement" hidden>
+<div class="section-heading"><div><h2>Movement and comfort</h2><p>Choose a general break or use a timer with movement guidance already provided to you.</p></div></div>
+<div class="movement-intro"><strong>Move only in ways that are comfortable and appropriate for you.</strong><p>These timers do not prescribe exercises, diagnose a condition, assess posture or verify technique. Stop if you experience pain, dizziness, numbness, weakness or other concerning symptoms.</p></div>
+<div class="content-grid three" id="movement-activities" aria-label="Available movement breaks"></div>
+<section class="feature-card" style="margin-top:14px"><span class="card-icon" aria-hidden="true">↔</span><h3>Head-movement counter</h3><p>Use optional camera-assisted estimates or camera-free manual counting. It counts interactions, not clinical range of motion or exercise quality.</p><a class="button button-primary" href="index.html#tracker">Open movement counter</a></section>
+<section id="routine-stage" class="routine-stage" aria-label="Movement timer"><p class="empty-state">Choose a break above to open its timer and instructions.</p></section>
+</section>
+
+<section id="panel-progress" class="view-panel" data-panel="progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+<div class="section-heading"><div><h2>Your progress</h2><p>A private record of completed games and timed breaks on this device.</p></div></div>
+<div class="panel-card"><strong>Recent activity</strong><p>Only an activity label, completion time, duration and game score (when applicable) are saved. No answers, camera frames, facial landmarks or health details are saved here.</p>
+<div id="history-list" class="history-list" aria-live="polite"><p class="empty-state">No completed activities yet.</p></div>
+<p id="history-status" class="game-status" role="status" aria-live="polite"></p>
+<div class="panel-actions"><button type="button" id="history-export" class="button button-secondary">Export CSV</button><button type="button" id="history-clear" class="button button-secondary">Clear local history</button></div>
+</div>
+</section>
+
+<p class="disclaimer"><strong>Wellness and safety:</strong> Head Exercise is a general-purpose activity and movement-counting application, not a medical device, diagnosis, treatment plan or substitute for professional advice. The guided timer is not an individualized exercise prescription. Read the <a href="safety.html">safety information</a>.</p>
+</div>
+</main>
+<footer class="app-footer app-shell"><span>Head Exercise · Mind &amp; Movement</span><nav aria-label="Information"><a href="index.html">Movement counter</a><a href="guide.html">Quick guide</a><a href="privacy.html">Privacy</a><a href="safety.html">Safety</a></nav><span>Local-first · No account required</span></footer>
+</body>
+</html>

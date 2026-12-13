@@ -2,15 +2,15 @@
   "id": "./",
   "name": "Head Exercise Application",
   "short_name": "Head Exercise",
-  "description": "A browser-based movement counter with optional camera estimates and manual mode. No account required.",
-  "start_url": "./",
+  "description": "Mind and Movement: short mental challenges, comfortable movement breaks and private on-device activity history.",
+  "start_url": "./dashboard.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eef4f6",
   "theme_color": "#176b62",
   "categories": [
-    "utilities",
-    "health"
+    "health",
+    "lifestyle"
   ],
   "icons": [
     {

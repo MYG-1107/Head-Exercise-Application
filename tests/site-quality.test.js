@@ -73,13 +73,13 @@ test('navigation exposes only Home, Quick guide, Privacy and Safety', () => {
 test('manifest and service worker identify the smaller application shell', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.name, 'Head Exercise Application');
-  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.start_url, './dashboard.html');
   const sw = read('sw.js');
-  for (const file of ['./index.html', './guide.html', './privacy.html', './safety.html', './tracker-core.js']) {
+  for (const file of ['./index.html', './dashboard.html', './app.css', './app-core.js', './app-storage.js', './app.js', './guide.html', './privacy.html', './safety.html', './tracker-core.js']) {
     assert.ok(sw.includes(file), file + ' missing from offline cache');
   }
   assert.doesNotMatch(sw, /blog\/|demo-3d/);
-  assert.match(sw, /v2\.8\.0/);
+  assert.match(sw, /v3\.0\.0/);
 });
 
 test('remaining pages have parseable structured data', () => {
