@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Use Head Exercise Application to count completed head-movement cycles with optional camera-assisted estimates or manual mode. No account or login required.">
+  <meta name="author" content="MYG-1107">
+  <meta name="theme-color" content="#eef4f6">
+  <meta name="application-name" content="Head Exercise Application">
+  <title>Head Exercise Application – Camera and Manual Movement Counter</title>
+  <link rel="canonical" href="https://myg-1107.github.io/Head-Exercise-Application/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Head Exercise Application">
+  <meta property="og:title" content="Head Exercise Application – Movement Counter">
+  <meta property="og:description" content="Count completed movement cycles with optional camera-assisted estimates or camera-free manual mode. No account or login required.">
+  <meta property="og:url" content="https://myg-1107.github.io/Head-Exercise-Application/">
+  <meta property="og:image" content="https://myg-1107.github.io/Head-Exercise-Application/social-card.png">
+  <meta property="og:image:alt" content="Head Exercise Application movement counter">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://myg-1107.github.io/Head-Exercise-Application/">
+  <meta name="twitter:title" content="Head Exercise Application – Movement Counter">
+  <meta name="twitter:description" content="Count completed movement cycles with optional camera-assisted estimates or camera-free manual mode. No account or login required.">
+  <meta name="twitter:image" content="https://myg-1107.github.io/Head-Exercise-Application/social-card.png">
+  <!-- Source Sans 3 is documented in NAV's design system. System fonts remain as a fallback. -->
+  <link rel="preconnect" href="https://cdn.nav.no" crossorigin>
+  <link rel="preload" href="https://cdn.nav.no/aksel/fonts/SourceSans3-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Head Exercise Application",
+  "url": "https://myg-1107.github.io/Head-Exercise-Application/",
+  "description": "Count completed head movement cycles using optional camera-assisted estimates or manual mode. No account or login required.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "browserRequirements": "JavaScript enabled. Camera mode requires HTTPS, camera permission and an internet connection for tracking assets.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Camera-assisted direction estimates in the browser",
+    "Manual movement counting",
+    "Voice prompts off by default",
+    "User-triggered CSV session export",
+    "Offline manual mode after app shell caching"
+  ],
+  "keywords": ["Head Exercise Application", "head movement counter", "camera mode", "manual mode", "movement cycle"]
+}
+</script>
+  <script src="tracker-core.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#tracker">Skip to tracker</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Head Exercise Application home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 5a8 8 0 0 0-5 14v7h10v-7a8 8 0 0 0-5-14Z"/><path d="M12 14h.1M20 14h.1M13 18c2 1.5 4 1.5 6 0"/></svg></span>
+      <span>Head Exercise Application</span>
+    </a>
+    <nav class="header-actions" aria-label="Helpful pages">
+      <a class="plain-link" href="guide.html">Quick guide</a>
+      <a class="plain-link" href="privacy.html">Privacy</a>
+      <a class="plain-link" href="safety.html">Safety</a>
+    </nav>
+  </header>
+
+  <aside class="app-promo" aria-label="Mind and Movement application">
+    <div><strong>Explore Mind &amp; Movement</strong><p>Try short memory, pattern and focus challenges, comfortable movement breaks, and private on-device progress.</p></div>
+    <a class="button button-primary" href="dashboard.html">Open app dashboard</a>
+  </aside>
+
+  <main id="top" class="page-shell">
+    <section id="tracker" class="tracker" aria-labelledby="page-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Move gently · Track simply</p>
+          <h1 id="page-title">Head Exercise Application</h1>
+          <p class="subtitle">Count completed movement cycles with optional camera-assisted estimates or manual mode.</p><p class="no-login-note">No account or login required. This application opens directly to the counter.</p>
+        </div>
+        <span class="session-state" id="session-state" data-state="idle"><span class="state-dot" aria-hidden="true"></span><span id="session-state-text">Ready</span></span>
+      </div>
+
+      <div class="workspace">
+        <section id="camera-column" class="camera-column" aria-label="Camera preview">
+          <div class="camera-stage" id="camera-stage">
+            <video id="webcam" autoplay muted playsinline aria-label="Live camera preview used for on-device movement tracking"></video>
+            <div class="camera-overlay" id="camera-overlay">
+              <span class="camera-placeholder" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="28" height="26" rx="5"/><path d="m33 20 10-6v20l-10-6"/></svg></span>
+              <strong id="camera-overlay-title">Camera is off</strong>
+              <span id="camera-overlay-copy">Start when you are ready.</span>
+            </div>
+            <div class="live-badge" id="camera-live-pill" hidden><span class="live-dot" aria-hidden="true"></span><span id="pose-status">Waiting for face</span></div>
+          </div>
+          <div class="calibration-row" id="calibration-row">
+            <span class="calibration-mark" id="calibration-mark" aria-hidden="true">1</span>
+            <div class="calibration-copy"><strong id="calibration-title">Neutral position not set</strong><p id="calibration-description">Starts automatically when your face is detected.</p></div>
+            <button id="calibrate-btn" class="small-button" type="button" disabled>Recalibrate</button>
+          </div>
+          <div class="calibration-progress" id="calibration-progress-wrap" hidden>
+            <div class="progress-track"><div class="progress-fill" id="calibration-progress-fill"></div></div>
+            <span id="calibration-progress-text">Hold still…</span>
+          </div>
+        </section>
+
+        <aside class="live-panel" aria-label="Live session">
+          <div class="direction-card">
+            <span class="field-label">CURRENT DIRECTION</span>
+            <div class="direction-glyph" id="live-direction-symbol" aria-hidden="true">•</div>
+            <h2 id="live-direction">Ready</h2>
+            <p id="live-guidance">Start a session to begin.</p>
+          </div>
+
+          <div class="metric-row">
+            <div><span class="field-label">REPETITIONS</span><p class="metric"><strong id="total-progress">0</strong><span id="total-target">/ 12</span></p></div>
+            <div class="time-metric"><span class="field-label">TIME</span><strong id="timer-display">00:00</strong></div>
+          </div>
+          <div class="progress-track overall-track" role="progressbar" id="overall-progress" aria-label="Session progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="progress-fill" id="overall-progress-fill"></div></div>
+
+          <div class="session-controls">
+            <button id="start-session-btn" class="button button-primary" type="button">Start camera</button>
+            <div class="control-pair"><button id="pause-resume-btn" class="button button-secondary" type="button" disabled>Pause</button><button id="end-session-btn" class="button button-secondary" type="button" disabled>Stop</button></div>
+          </div>
+
+          <div class="icon-toolbar" aria-label="More controls">
+            <button id="flip-camera-btn" class="icon-button" type="button" aria-label="Flip camera" title="Flip camera" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="m16 10 5-3v11l-5-3M8 3 5 6l3 3M5 6h7"/></svg><span>Flip</span>
+            </button>
+            <button id="voice-btn" class="icon-button" type="button" aria-label="Turn voice prompts on" title="Voice prompts off" aria-pressed="false">
+              <svg class="voice-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="voice-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span>Voice off</span>
+            </button>
+            <button id="reset-btn" class="icon-button" type="button" aria-label="Reset counts" title="Reset counts">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M5.5 15a7 7 0 1 0 .2-7.2L4 10"/></svg><span>Reset</span>
+            </button>
+          </div>
+          <p id="tracking-status" class="status-message" role="status" aria-live="polite" aria-atomic="true">Your camera is off. Nothing is being tracked.</p>
+        </aside>
+      </div>
+
+      <section class="counts-section" aria-labelledby="counts-title">
+        <div class="counts-heading"><div><h2 id="counts-title">Your counts</h2><p>One repetition is a movement and a return to centre.</p></div><div class="counts-tools"><label class="goal-select"><span>Goal per direction</span><select id="target-per-direction" name="target-per-direction"><option value="3" selected>3</option><option value="5">5</option><option value="8">8</option><option value="10">10</option></select></label><button id="export-session-btn" class="small-button export-button" type="button" disabled>Export summary</button></div></div>
+        <div class="direction-grid" aria-label="Repetition counts by direction">
+          <div class="direction-stat" id="stat-UP"><span class="direction-symbol" aria-hidden="true">↑</span><div><span>Up</span><strong><span id="count-UP">0</span><small> / <span class="per-direction-target">3</span></small></strong></div></div>
+          <div class="direction-stat" id="stat-DOWN"><span class="direction-symbol" aria-hidden="true">↓</span><div><span>Down</span><strong><span id="count-DOWN">0</span><small> / <span class="per-direction-target">3</span></small></strong></div></div>
+          <div class="direction-stat" id="stat-LEFT"><span class="direction-symbol" aria-hidden="true">←</span><div><span>Left</span><strong><span id="count-LEFT">0</span><small> / <span class="per-direction-target">3</span></small></strong></div></div>
+          <div class="direction-stat" id="stat-RIGHT"><span class="direction-symbol" aria-hidden="true">→</span><div><span>Right</span><strong><span id="count-RIGHT">0</span><small> / <span class="per-direction-target">3</span></small></strong></div></div>
+        </div>
+      </section>
+
+      <section id="manual-panel" class="manual-panel" hidden aria-labelledby="manual-title">
+        <div class="manual-heading"><div><h2 id="manual-title">Manual mode</h2><p>Camera off. Tap after you complete a movement and return to centre.</p></div><span class="manual-pill">No camera</span></div>
+        <div class="manual-grid"><button type="button" data-manual-direction="UP">↑ <span>Up</span></button><button type="button" data-manual-direction="DOWN">↓ <span>Down</span></button><button type="button" data-manual-direction="LEFT">← <span>Left</span></button><button type="button" data-manual-direction="RIGHT">→ <span>Right</span></button></div>
+        <p class="manual-note">Manual counts are self-reported; the app does not verify movement.</p>
+      </section>
+
+      <div class="bottom-actions"><button id="mode-toggle-btn" type="button" class="plain-link">Use manual mode</button><span id="offline-note">Counts stay on this page unless you export them.</span></div>
+      <section class="display-settings" aria-label="Accessibility settings">
+        <details id="display-settings">
+          <summary>Display and accessibility settings</summary>
+          <p>Adjust text size or contrast for this page. These choices remain active only until you close or refresh the page. Reduced-motion preferences from your device are respected automatically.</p>
+          <div class="display-settings-controls">
+            <button id="large-text-btn" class="small-button" type="button" aria-pressed="false">Larger text: off</button>
+            <button id="high-contrast-btn" class="small-button" type="button" aria-pressed="false">High contrast: off</button>
+          </div>
+        </details>
+      </section>
+    </section>
+
+    <section class="short-notes" aria-label="Privacy and safety information">
+      <details id="privacy-details"><summary>Privacy at a glance</summary><p>Camera frames are processed in this browser; the app has no image-upload feature. Counts stay in page memory unless you explicitly download a summary. The app shell is cached on this device to support offline manual mode. Camera tracking assets are loaded from jsDelivr and the font from NAV's public CDN; those providers may receive standard connection metadata. <a href="privacy.html">Full privacy details</a>.</p></details>
+      <details id="safety-details"><summary>Safety at a glance</summary><p>This is a movement tracker, not a medical device or treatment plan. Move comfortably and stop if you feel pain, dizziness, numbness or other concerning symptoms. <a href="safety.html">Safety and limitations</a>.</p></details>
+    </section>
+  
+</main>
+
+  <footer class="footer"><span>Head Exercise Application</span><nav class="footer-links" aria-label="Helpful pages"><a href="guide.html">Quick guide</a><a href="privacy.html">Privacy</a><a href="safety.html">Safety</a></nav><span>No account or login required · Not medical advice</span></footer>
+</body>
+</html>
